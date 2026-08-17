@@ -1,14 +1,15 @@
 const CONFIG = {
-  brandName: "Maison de la beaut\u00e9",
+  brandName: "BB COSMETICS",
   // Remplacer par le numero WhatsApp vendeur au format international, sans + ni espaces.
-  whatsappNumber: "212600000000",
+  whatsappNumber: "22892680549",
   // Protection locale de la page #admin. Pour une vraie securite, utiliser un backend.
   adminPassword: "admin123",
-  phone: "+212 600 000 000",
-  email: "contact@maisonbeaute.ma",
-  instagram: "@maisonbeaute",
-  facebook: "Maison de la beaut\u00e9",
-  tiktok: "@maisonbeaute",
+  phones: ["+228 92 68 05 49", "+228 92 80 40 02"],
+  phone: "+228 92 68 05 49 / +228 92 80 40 02",
+  email: "contact@bbcosmetics.tg",
+  instagram: "@bbcosmetics",
+  facebook: "BB COSMETICS",
+  tiktok: "@bbcosmetics",
 };
 
 const imageSet = {
@@ -582,12 +583,12 @@ function renderContact() {
       <div class="contact-grid">
         <div class="contact-card">
           <h3>WhatsApp</h3>
-          <p>${CONFIG.phone}</p>
+          ${CONFIG.phones.map((phone) => `<p>${phone}</p>`).join("")}
           <a class="whatsapp-button" href="https://wa.me/${CONFIG.whatsappNumber}?text=${directMessage}" target="_blank" rel="noreferrer">Discuter avec nous sur WhatsApp</a>
         </div>
         <div class="contact-card">
           <h3>Coordonnees</h3>
-          <p>Telephone : ${CONFIG.phone}</p>
+          ${CONFIG.phones.map((phone) => `<p>Telephone : ${phone}</p>`).join("")}
           <p>Email : ${CONFIG.email}</p>
           <p>Instagram : ${CONFIG.instagram}</p>
           <p>Facebook : ${CONFIG.facebook}</p>
