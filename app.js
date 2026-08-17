@@ -196,7 +196,7 @@ const app = document.querySelector("#app");
 const toast = document.querySelector("#toast");
 
 function formatPrice(value) {
-  return `${value.toLocaleString("fr-MA")} MAD`;
+  return `${value.toLocaleString("fr-TG")} FCFA`;
 }
 
 function loadCart() {
@@ -705,7 +705,7 @@ function renderAdmin() {
           <h3>${editing ? "Modifier le produit" : "Ajouter un produit"}</h3>
           <input type="hidden" name="id" value="${editing?.id || ""}" />
           <label>Nom <input name="name" required value="${editing?.name || ""}" /></label>
-          <label>Prix MAD <input name="price" type="number" min="0" required value="${editing?.price || ""}" /></label>
+          <label>Prix FCFA <input name="price" type="number" min="0" required value="${editing?.price || ""}" /></label>
           <label>Prix promotionnel <input name="oldPrice" type="number" min="0" value="${editing?.oldPrice || ""}" /></label>
           <label>Categorie
             <select name="category">${categories.map((category) => `<option ${category === editing?.category ? "selected" : ""}>${category}</option>`).join("")}</select>
@@ -755,7 +755,7 @@ function renderAdmin() {
                     <article class="order-row">
                       <div>
                         <strong>${order.customer.name || "Client sans nom"} · ${formatPrice(order.total)}</strong>
-                        <span>${new Date(order.createdAt).toLocaleString("fr-MA")} · ${order.customer.city || "Ville non precisee"} · ${order.customer.phone || "Telephone non precise"}</span>
+                        <span>${new Date(order.createdAt).toLocaleString("fr-TG")} · ${order.customer.city || "Ville non precisee"} · ${order.customer.phone || "Telephone non precise"}</span>
                         <p>${order.items.map((item) => `${item.name} x ${item.quantity}`).join(", ")}</p>
                       </div>
                       <details>
