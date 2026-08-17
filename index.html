@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maison de la beaut&eacute; | Cosmetiques</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Maison de la beaute accueil">
+        <span class="brand-mark">MN</span>
+        <span>Maison de la beaut&eacute;</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="#home">Accueil</a>
+        <a href="#shop">Boutique</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">A propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="openSearch" type="button" aria-label="Rechercher">⌕</button>
+        <a class="cart-link" href="#cart" aria-label="Voir le panier">
+          <span>Panier</span>
+          <strong id="cartCount">0</strong>
+        </a>
+      </div>
+    </header>
+
+    <main id="app"></main>
+
+    <footer class="site-footer">
+      <div>
+        <a class="brand footer-brand" href="#home">
+          <span class="brand-mark">MN</span>
+          <span>Maison de la beaut&eacute;</span>
+        </a>
+        <p>Des essentiels beaute choisis avec soin pour une routine simple, sensorielle et elegante.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#shop">Boutique</a>
+        <a href="#about">A propos</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact">Livraison</a>
+        <a href="#contact">Conditions</a>
+        <a href="#contact">Confidentialite</a>
+      </div>
+      <div class="socials" aria-label="Reseaux sociaux">
+        <a href="#contact">WhatsApp</a>
+        <a href="#contact">Instagram</a>
+        <a href="#contact">Facebook</a>
+        <a href="#contact">TikTok</a>
+      </div>
+    </footer>
+
+    <nav class="mobile-nav" aria-label="Navigation mobile">
+      <a href="#home">Accueil</a>
+      <a href="#shop">Boutique</a>
+      <a href="#categories">Categories</a>
+      <a href="#cart">Panier <span id="mobileCartCount">0</span></a>
+      <a id="mobileWhatsApp" href="#" target="_blank" rel="noreferrer">WhatsApp</a>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="search-panel" id="searchPanel" hidden>
+      <div class="search-card">
+        <button class="close-button" id="closeSearch" type="button" aria-label="Fermer">×</button>
+        <label for="globalSearch">Recherche rapide</label>
+        <input id="globalSearch" type="search" placeholder="Serum, parfum, cheveux..." />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
