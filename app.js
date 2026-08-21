@@ -1,5 +1,6 @@
 const CONFIG = {
   brandName: "BB COSMETICS",
+  catalogVersion: "2026-08-21-products",
   // Remplacer par le numero WhatsApp vendeur au format international, sans + ni espaces.
   whatsappNumber: "22892680549",
   // Protection locale de la page #admin. Pour une vraie securite, utiliser un backend.
@@ -22,171 +23,315 @@ const imageSet = {
 };
 
 const categories = [
-  "Soins du visage",
-  "Soins du corps",
-  "Maquillage",
-  "Cheveux",
-  "Parfums",
-  "Coffrets beaute",
+  "Gels douche et soins",
+  "Laits et lotions",
+  "Savons",
+  "Cremes",
+  "Huiles, serums et toners",
+  "Gommages et masques",
+  "Tubes et traitements",
+  "Divers beaute"
 ];
 
-const defaultProducts = [
-  {
-    id: "serum-eclat",
-    name: "Serum Eclat",
-    price: 180,
-    oldPrice: 220,
-    category: "Soins du visage",
-    rating: 4.9,
-    badge: "Best-seller",
-    isNew: true,
-    availability: "En stock",
-    image: imageSet.serum,
-    gallery: [imageSet.serum, imageSet.skincare, imageSet.bottles],
-    description: "Un serum lumineux a la texture legere pour raviver l'eclat naturel de la peau.",
-    features: ["Texture fluide non collante", "Ideal pour le matin", "Convient aux peaux ternes"],
-  },
-  {
-    id: "creme-hydratante",
-    name: "Creme Hydratante",
-    price: 120,
-    category: "Soins du visage",
-    rating: 4.8,
-    badge: "Nouveau",
-    availability: "En stock",
-    image: imageSet.bottles,
-    gallery: [imageSet.bottles, imageSet.skincare, imageSet.oil],
-    description: "Une creme quotidienne confortable qui aide la peau a rester souple et douce.",
-    features: ["Fini veloute", "Hydratation quotidienne", "Format pratique"],
-  },
-  {
-    id: "nettoyant-visage",
-    name: "Nettoyant Visage",
-    price: 95,
-    category: "Soins du visage",
-    rating: 4.7,
-    availability: "En stock",
-    image: imageSet.skincare,
-    gallery: [imageSet.skincare, imageSet.bottles, imageSet.serum],
-    description: "Un nettoyant doux pour retirer les impuretes sans sensation de tiraillement.",
-    features: ["Mousse delicate", "Usage matin et soir", "Peau fraiche"],
-  },
-  {
-    id: "masque-visage",
-    name: "Masque Visage",
-    price: 135,
-    category: "Soins du visage",
-    rating: 4.6,
-    badge: "Nouveau",
-    availability: "Disponible sur commande",
-    image: imageSet.oil,
-    gallery: [imageSet.oil, imageSet.serum, imageSet.skincare],
-    description: "Un masque creme pour une pause soin hebdomadaire apaisante.",
-    features: ["Rituel hebdomadaire", "Confort immediat", "Parfum discret"],
-  },
-  {
-    id: "huile-corporelle",
-    name: "Huile Corporelle",
-    price: 150,
-    category: "Soins du corps",
-    rating: 4.9,
-    badge: "Best-seller",
-    availability: "En stock",
-    image: imageSet.oil,
-    gallery: [imageSet.oil, imageSet.serum, imageSet.bottles],
-    description: "Une huile satinee pour nourrir la peau et laisser un fini lumineux.",
-    features: ["Fini satine", "Application facile", "Senteur chaude"],
-  },
-  {
-    id: "lotion-corporelle",
-    name: "Lotion Corporelle",
-    price: 110,
-    oldPrice: 130,
-    category: "Soins du corps",
-    rating: 4.5,
-    availability: "En stock",
-    image: imageSet.bottles,
-    gallery: [imageSet.bottles, imageSet.oil, imageSet.skincare],
-    description: "Une lotion fondante pour garder une peau douce apres la douche.",
-    features: ["Absorption rapide", "Usage quotidien", "Flacon pompe"],
-  },
-  {
-    id: "gloss",
-    name: "Gloss Rose Nude",
-    price: 85,
-    category: "Maquillage",
-    rating: 4.6,
-    badge: "Nouveau",
-    availability: "En stock",
-    image: imageSet.makeup,
-    gallery: [imageSet.makeup, imageSet.lipstick, imageSet.serum],
-    description: "Un gloss brillant et confortable pour un fini frais sans effort.",
-    features: ["Brillance elegante", "Teinte nude", "Facile a porter"],
-  },
-  {
-    id: "rouge-levres",
-    name: "Rouge a levres",
-    price: 99,
-    category: "Maquillage",
-    rating: 4.8,
-    badge: "Best-seller",
-    availability: "En stock",
-    image: imageSet.lipstick,
-    gallery: [imageSet.lipstick, imageSet.makeup, imageSet.bottles],
-    description: "Une couleur chic au fini cremeux pour sublimer les levres.",
-    features: ["Pigmentation douce", "Fini cremeux", "Etui premium"],
-  },
-  {
-    id: "parfum",
-    name: "Parfum Ambre Clair",
-    price: 260,
-    category: "Parfums",
-    rating: 4.9,
-    availability: "En stock",
-    image: imageSet.serum,
-    gallery: [imageSet.serum, imageSet.oil, imageSet.lipstick],
-    description: "Une fragrance douce aux notes ambrees, florales et propres.",
-    features: ["Tenue elegante", "Notes ambrees", "Flacon raffine"],
-  },
-  {
-    id: "shampooing",
-    name: "Shampooing Douceur",
-    price: 90,
-    category: "Cheveux",
-    rating: 4.4,
-    availability: "En stock",
-    image: imageSet.bottles,
-    gallery: [imageSet.bottles, imageSet.oil, imageSet.skincare],
-    description: "Un shampooing doux pour nettoyer sans alourdir les cheveux.",
-    features: ["Nettoyage doux", "Cheveux souples", "Senteur fraiche"],
-  },
-  {
-    id: "apres-shampooing",
-    name: "Apres-shampooing",
-    price: 98,
-    category: "Cheveux",
-    rating: 4.5,
-    availability: "En stock",
-    image: imageSet.skincare,
-    gallery: [imageSet.skincare, imageSet.bottles, imageSet.oil],
-    description: "Un soin demelant pour laisser les cheveux doux et faciles a coiffer.",
-    features: ["Demelage facile", "Fini souple", "Routine cheveux"],
-  },
-  {
-    id: "coffret-beaute",
-    name: "Coffret Beaute",
-    price: 390,
-    oldPrice: 450,
-    category: "Coffrets beaute",
-    rating: 5,
-    badge: "Best-seller",
-    availability: "Stock limite",
-    image: imageSet.oil,
-    gallery: [imageSet.oil, imageSet.serum, imageSet.makeup],
-    description: "Un coffret complet pour offrir ou decouvrir les essentiels de la maison.",
-    features: ["Selection complete", "Pret a offrir", "Prix avantageux"],
-  },
+const catalogProductNames = [
+  "Cream Aqua Rich",
+  "Cream biesmid 12 couleur",
+  "Cream Bismide couleur",
+  "Cream bismide maximum",
+  "Cream Bismide multi Extra",
+  "Cream Cocoa Butter Vaseline",
+  "Cream Conx",
+  "Cream cosrx",
+  "Cream Egyptian",
+  "Cream Golden Face",
+  "Cream Healthy Glow",
+  "Cream jenny moon",
+  "Cream Mega Blast",
+  "Cream olay super",
+  "Cream palmer's",
+  "Cream snow white",
+  "Cream tiam alpha-5",
+  "Alada",
+  "Asanté",
+  "Assante",
+  "Baby moon",
+  "Baby moon et kojic",
+  "Beauty formula wosh",
+  "Belle Éclat",
+  "Beuble",
+  "Bismide butter glow",
+  "Bismide Egyptian",
+  "Blanchisseur Total",
+  "Chap claire",
+  "Chap et terminus",
+  "Dop",
+  "Douxelys",
+  "Faster white",
+  "Goldie",
+  "Hatomogie",
+  "Healthy Glow creme",
+  "Jam",
+  "Jam et collagène",
+  "Jeune moon",
+  "Jhalack",
+  "Kojic cytrin et rice2ct",
+  "Lys",
+  "Méga bläst",
+  "Nano",
+  "Palmers skin therapy",
+  "Parler",
+  "Prolabe gel R + N",
+  "Puest glow",
+  "Pureste Glow vC + R",
+  "Recovery oil",
+  "Skin free",
+  "Tones",
+  "Vaseline coco",
+  "Vipada carrots",
+  "Vipada citron",
+  "Vipada citron 1 papaya",
+  "Yazz",
+  "Gel",
+  "Gel 2 et lait Arden",
+  "Gel ardan violet",
+  "Gel Arden",
+  "Gel arden Rose",
+  "Gel bella White",
+  "Gel bio c",
+  "Gel Bismide",
+  "Gel Bismide Beuble",
+  "Gel bismide blanc",
+  "Gel Bismide exfloriant",
+  "Gel bismide exfoliant",
+  "Gel Bismide Exfoliating",
+  "Gel bismide extra whitining",
+  "Gel bismide glow recharge",
+  "Gel Bismide glutathion",
+  "Gel bismide kojic",
+  "Gel Bismide niacinamide",
+  "Gel Bismide Niacinamide + Vit-C",
+  "Gel Bismide Orange (Nouveau)",
+  "Gel cronovate",
+  "Gel Easy Glow",
+  "Gel et lait Arden I de chaq",
+  "Gel et lait faiir child 1-1",
+  "Gel Facial Bismide (1 de chap)",
+  "Gel facial Bismide / corrector + daily glow set",
+  "Gel Fair Child",
+  "Gel faster white",
+  "Gel FL (N)2",
+  "Gel golden glow",
+  "Gel Goviral",
+  "Gel half cast",
+  "Gel Healthy Glow",
+  "Gel Healthy Glow (N/J)",
+  "Gel jalak",
+  "Gel jovial",
+  "Gel kid and Teens",
+  "Gel kids and teens",
+  "Gel Kojic Bismide",
+  "Gel lumière",
+  "Gel Lumine",
+  "Gel lys",
+  "Gel nika",
+  "Gel olay VC",
+  "Gel pureste",
+  "Gel Pureste Glow",
+  "Gel Pureste Glow VC",
+  "Gel Royal",
+  "Gel skin doctor",
+  "Gel Smooth Diamond",
+  "Gel snap",
+  "Gel Snapchat (N/J)",
+  "Gel Snape",
+  "Gel super bleaching",
+  "Gel terminus jaune",
+  "Gel timeless",
+  "Gel Timeless Glow Noir (",
+  "Gel tones bismide",
+  "Gel visage bissimid",
+  "Gel white lys",
+  "Gel zaron",
+  "Gommage alpha",
+  "Gommage alpha arbutin",
+  "Gommage Dr Teal's",
+  "Gommage dr teals",
+  "Gommage Kojic sans",
+  "Gommage Kusp",
+  "Gommage pretyskin",
+  "Gommage sk",
+  "Gommage spa",
+  "Huile dhedat",
+  "Huile Disaar",
+  "Huile disear",
+  "Huile Julie gold",
+  "Huile July gold",
+  "Huile Lalala",
+  "Huile lumine",
+  "Huile palmarès shimmer",
+  "Huile piment doux",
+  "Huile prolabe",
+  "Huile skin auras / S René",
+  "Huile skin point",
+  "Huile teint jaune",
+  "Huile white now",
+  "Huile zaron",
+  "Serum anua",
+  "Serum vaseline",
+  "Lait + Gel olay",
+  "Lait active caviar",
+  "Lait ada love",
+  "Lait Advance",
+  "Lait advanced",
+  "Lait advanced Korean",
+  "Lait âge balance",
+  "Lait Alluring",
+  "Lait Ardan bleu",
+  "Lait Arden",
+  "Lait bell white",
+  "Lait bella White",
+  "Lait Bismide Polishing",
+  "Lait clarabel",
+  "Lait Dr Teals",
+  "Lait E45 junior",
+  "Lait Easy glow",
+  "Lait eos",
+  "Lait Eurogien Gold (",
+  "Lait european white",
+  "Lait Fair Child",
+  "Lait faster white",
+  "Lait Filipino",
+  "Lait FL",
+  "Lait G. glow",
+  "Lait glow g",
+  "Lait Glycederme",
+  "Lait golden glow",
+  "Lait half cast",
+  "Lait half cast river",
+  "Lait HC collagen / Noir",
+  "Lait Healthy Glow",
+  "Lait Irish gold",
+  "Lait jolie",
+  "Lait joly",
+  "Lait Léo",
+  "Lait lumine",
+  "Lait nivea",
+  "Lait olay",
+  "Lait Olay Collagen",
+  "Lait Olay Niacinamide",
+  "Lait olay VC",
+  "Lait Prolab 2 (rayé)",
+  "Lait prolabe",
+  "Lait Radiance",
+  "Lait skin doctor",
+  "Lait skin magnet",
+  "Lait snap",
+  "Lait Snap Belge",
+  "Lait Snapchat",
+  "Lait succès",
+  "Lait teen's and kiddies glow",
+  "Lait white now",
+  "Lait X White",
+  "Lait zaron",
+  "Lotion 42 Heures",
+  "Lotion Bio",
+  "Lotion Grâce",
+  "Lotion Peau de Lune TS",
+  "Lotion Sandarde :",
+  "Lotion zaron",
+  "Savon ada love",
+  "Savon alada",
+  "Savon arden",
+  "Savon Assante",
+  "Savon Asssante noir",
+  "Savon Bismide",
+  "Savon Conconbre",
+  "Savon Dove",
+  "Savon drip",
+  "Savon drip Papaya",
+  "Savon Fair Child",
+  "Savon final white",
+  "Savon glow c1",
+  "Savon Hugo",
+  "Savon jenny moon",
+  "Savon kids and teens",
+  "Savon Kojic Citron",
+  "Savon Kojic Papaye",
+  "Savon Kojic sans",
+  "Savon Lala B",
+  "Savon mena",
+  "Savon nano",
+  "Savon now White2",
+  "Savon Pureste Glow",
+  "Savon radiance",
+  "Savon rane",
+  "Savon retin a",
+  "Savon snap",
+  "Savon transparent Veet gold",
+  "Savon tumeric",
+  "Savon Veet Gold Transparent",
+  "Savon vert gold transparent",
+  "Savon visage Bismid1",
+  "Savon visage bismide",
+  "Savon visage Jam",
+  "Savon visage Papaya",
+  "Savon Visage Veet gold",
+  "Savon visage Vipada carrot/citron",
+  "SavonKojic white ,tomato",
+  "Naomie",
+  "Tube alpha arbutin",
+  "Tube arrencia",
+  "Tube civique",
+  "Tube Naomi",
+  "Tube Naomie",
+  "Tube Naosmie (petit)",
+  "Tube Philosat",
+  "Tubes alpha arbutin"
 ];
+
+function categoryForProduct(name) {
+  const normalized = name.toLowerCase();
+  if (normalized.startsWith("gel")) return "Gels douche et soins";
+  if (normalized.startsWith("lait") || normalized.startsWith("lotion")) return "Laits et lotions";
+  if (normalized.startsWith("savon")) return "Savons";
+  if (normalized.startsWith("cream")) return "Cremes";
+  if (normalized.startsWith("huile") || normalized.startsWith("serum") || normalized.startsWith("toner")) return "Huiles, serums et toners";
+  if (normalized.startsWith("gommage") || normalized.startsWith("masque")) return "Gommages et masques";
+  if (/fevicide|philob|funbact|skineal|skirex|fumbact|lucerin|topicream|philosat|naomie|quinto|kinto|face wash|cleanser|detox|d\u00e9tox|tube/.test(normalized)) return "Tubes et traitements";
+  return "Divers beaute";
+}
+
+function imageForCategory(category) {
+  return {
+    "Gels douche et soins": imageSet.bottles,
+    "Laits et lotions": imageSet.oil,
+    Savons: imageSet.skincare,
+    Cremes: imageSet.serum,
+    "Huiles, serums et toners": imageSet.serum,
+    "Gommages et masques": imageSet.makeup,
+    "Tubes et traitements": imageSet.bottles,
+    "Divers beaute": imageSet.lipstick,
+  }[category] || imageSet.bottles;
+}
+
+const defaultProducts = catalogProductNames.map((name, index) => {
+  const category = categoryForProduct(name);
+  const image = imageForCategory(category);
+  return {
+    id: createSlug(name) || `produit-${index + 1}`,
+    name,
+    price: null,
+    category,
+    rating: 4.8,
+    badge: index < 12 ? "Nouveau" : "",
+    isNew: index < 12,
+    availability: "Disponible sur commande",
+    image,
+    gallery: [image, imageSet.skincare, imageSet.oil],
+    description: `Produit cosmetique disponible chez ${CONFIG.brandName}. Prix, disponibilite et livraison a confirmer sur WhatsApp.`,
+    features: ["Produit de catalogue", "Prix a confirmer", "Commande via WhatsApp"],
+  };
+});
 
 let products = loadProducts();
 let cart = loadCart();
@@ -196,7 +341,31 @@ const app = document.querySelector("#app");
 const toast = document.querySelector("#toast");
 
 function formatPrice(value) {
+  if (!hasPrice(value)) return "Prix sur demande";
   return `${value.toLocaleString("fr-TG")} FCFA`;
+}
+
+function hasPrice(value) {
+  return Number.isFinite(Number(value)) && Number(value) > 0;
+}
+
+function getLineTotal(item) {
+  return hasPrice(item.price) ? Number(item.price) * item.quantity : null;
+}
+
+function formatLineTotal(item) {
+  const total = getLineTotal(item);
+  return total === null ? "A confirmer" : formatPrice(total);
+}
+
+function hasUnpricedItems() {
+  return getCartItems().some((item) => !hasPrice(item.price));
+}
+
+function formatEstimatedTotal() {
+  const total = getTotal();
+  if (!total && hasUnpricedItems()) return "A confirmer";
+  return hasUnpricedItems() ? `${formatPrice(total)} + prix a confirmer` : formatPrice(total);
 }
 
 function loadCart() {
@@ -209,6 +378,11 @@ function loadCart() {
 
 function loadProducts() {
   try {
+    if (localStorage.getItem("mn-products-version") !== CONFIG.catalogVersion) {
+      localStorage.setItem("mn-products-version", CONFIG.catalogVersion);
+      localStorage.removeItem("mn-products");
+      return defaultProducts;
+    }
     return JSON.parse(localStorage.getItem("mn-products")) || defaultProducts;
   } catch {
     return defaultProducts;
@@ -217,6 +391,7 @@ function loadProducts() {
 
 function saveProducts() {
   localStorage.setItem("mn-products", JSON.stringify(products));
+  localStorage.setItem("mn-products-version", CONFIG.catalogVersion);
 }
 
 function loadOrders() {
@@ -249,7 +424,7 @@ function getCartItems() {
 }
 
 function getTotal() {
-  return getCartItems().reduce((sum, item) => sum + item.price * item.quantity, 0);
+  return getCartItems().reduce((sum, item) => sum + (getLineTotal(item) || 0), 0);
 }
 
 function addToCart(productId, quantity = 1) {
@@ -290,13 +465,15 @@ function showAddedToast() {
 
 function categoryImage(category) {
   return {
-    "Soins du visage": imageSet.serum,
-    "Soins du corps": imageSet.oil,
-    Maquillage: imageSet.makeup,
-    Cheveux: imageSet.bottles,
-    Parfums: imageSet.lipstick,
-    "Coffrets beaute": imageSet.skincare,
-  }[category];
+    "Gels douche et soins": imageSet.bottles,
+    "Laits et lotions": imageSet.oil,
+    Savons: imageSet.skincare,
+    Cremes: imageSet.serum,
+    "Huiles, serums et toners": imageSet.serum,
+    "Gommages et masques": imageSet.makeup,
+    "Tubes et traitements": imageSet.bottles,
+    "Divers beaute": imageSet.lipstick,
+  }[category] || imageSet.bottles;
 }
 
 function productCard(product) {
@@ -315,7 +492,7 @@ function productCard(product) {
         <p>${product.description}</p>
         <div class="price-line">
           <span>${formatPrice(product.price)}</span>
-          ${product.oldPrice ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ""}
+          ${hasPrice(product.oldPrice) ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ""}
         </div>
       </div>
       <div class="card-actions">
@@ -390,8 +567,8 @@ function getFilteredProducts() {
     const query = currentFilters.search.trim().toLowerCase();
     result = result.filter((product) => `${product.name} ${product.description} ${product.category}`.toLowerCase().includes(query));
   }
-  if (currentFilters.sort === "price-asc") result.sort((a, b) => a.price - b.price);
-  if (currentFilters.sort === "price-desc") result.sort((a, b) => b.price - a.price);
+  if (currentFilters.sort === "price-asc") result.sort((a, b) => (hasPrice(a.price) ? a.price : Infinity) - (hasPrice(b.price) ? b.price : Infinity));
+  if (currentFilters.sort === "price-desc") result.sort((a, b) => (hasPrice(b.price) ? b.price : -Infinity) - (hasPrice(a.price) ? a.price : -Infinity));
   if (currentFilters.sort === "new") result.sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)));
   return result;
 }
@@ -438,7 +615,7 @@ function renderProduct(productId) {
         <h1 style="color: var(--ink)">${product.name}</h1>
         <div class="price-line">
           <span>${formatPrice(product.price)}</span>
-          ${product.oldPrice ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ""}
+          ${hasPrice(product.oldPrice) ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ""}
         </div>
         <p>${product.description}</p>
         <ul class="feature-list">
@@ -498,7 +675,7 @@ function renderCart() {
                     </div>
                   </div>
                   <div class="cart-line-total">
-                    <span>${formatPrice(item.price * item.quantity)}</span>
+                    <span>${formatLineTotal(item)}</span>
                     <button class="remove-button" type="button" data-remove="${item.id}">Supprimer</button>
                   </div>
                 </article>
@@ -510,7 +687,7 @@ function renderCart() {
           <div class="summary">
             <div class="summary-row">
               <span>Sous-total</span>
-              <strong>${formatPrice(getTotal())}</strong>
+              <strong>${formatEstimatedTotal()}</strong>
             </div>
             <p>Montant estimatif. Le vendeur confirmera la disponibilite, la livraison et le montant final sur WhatsApp.</p>
           </div>
@@ -538,9 +715,9 @@ function createWhatsAppMessage(formData = {}) {
     formData.address ? `Adresse de livraison : ${formData.address}` : "",
     formData.name || formData.city || formData.phone || formData.address ? "" : "",
     "Commande :",
-    ...items.map((item) => `* ${item.name} x ${item.quantity} - ${formatPrice(item.price)} unite - Sous-total : ${formatPrice(item.price * item.quantity)}`),
+    ...items.map((item) => `* ${item.name} x ${item.quantity} - ${formatPrice(item.price)} unite - Sous-total : ${formatLineTotal(item)}`),
     "",
-    `Total estime : ${formatPrice(getTotal())}`,
+    `Total estime : ${formatEstimatedTotal()}`,
     "",
     "Bonjour, je souhaite commander ces produits. Merci de me confirmer la disponibilite, les frais de livraison et le montant final.",
   ].filter((line, index, array) => line !== "" || array[index - 1] !== "");
@@ -619,7 +796,7 @@ function getProductFormValues(form) {
   return {
     id,
     name: data.name.trim(),
-    price: Number(data.price),
+    price: data.price ? Number(data.price) : null,
     oldPrice: data.oldPrice ? Number(data.oldPrice) : undefined,
     category: data.category,
     rating: Number(data.rating || 4.8),
@@ -645,11 +822,12 @@ function saveOrder(formData, message) {
     items: getCartItems().map((item) => ({
       id: item.id,
       name: item.name,
-      price: item.price,
+      price: hasPrice(item.price) ? Number(item.price) : null,
       quantity: item.quantity,
-      subtotal: item.price * item.quantity,
+      subtotal: getLineTotal(item),
     })),
     total: getTotal(),
+    hasUnpricedItems: hasUnpricedItems(),
     message,
   };
   orders.unshift(order);
@@ -695,7 +873,7 @@ function renderAdmin() {
           <p>Version locale : les donnees sont stockees dans ce navigateur.</p>
         </div>
         <div class="admin-header-actions">
-          <button class="ghost-button" type="button" data-reset-products>Restaurer les produits demo</button>
+          <button class="ghost-button" type="button" data-reset-products>Restaurer le catalogue fourni</button>
           <button class="ghost-button" type="button" data-admin-logout>Deconnexion</button>
         </div>
       </div>
@@ -705,7 +883,7 @@ function renderAdmin() {
           <h3>${editing ? "Modifier le produit" : "Ajouter un produit"}</h3>
           <input type="hidden" name="id" value="${editing?.id || ""}" />
           <label>Nom <input name="name" required value="${editing?.name || ""}" /></label>
-          <label>Prix FCFA <input name="price" type="number" min="0" required value="${editing?.price || ""}" /></label>
+          <label>Prix FCFA <input name="price" type="number" min="0" placeholder="Laisser vide si le prix est a confirmer" value="${hasPrice(editing?.price) ? editing.price : ""}" /></label>
           <label>Prix promotionnel <input name="oldPrice" type="number" min="0" value="${editing?.oldPrice || ""}" /></label>
           <label>Categorie
             <select name="category">${categories.map((category) => `<option ${category === editing?.category ? "selected" : ""}>${category}</option>`).join("")}</select>
@@ -754,7 +932,7 @@ function renderAdmin() {
                   (order) => `
                     <article class="order-row">
                       <div>
-                        <strong>${order.customer.name || "Client sans nom"} · ${formatPrice(order.total)}</strong>
+                        <strong>${order.customer.name || "Client sans nom"} · ${order.hasUnpricedItems ? `${formatPrice(order.total)} + prix a confirmer` : formatPrice(order.total)}</strong>
                         <span>${new Date(order.createdAt).toLocaleString("fr-TG")} · ${order.customer.city || "Ville non precisee"} · ${order.customer.phone || "Telephone non precise"}</span>
                         <p>${order.items.map((item) => `${item.name} x ${item.quantity}`).join(", ")}</p>
                       </div>
@@ -830,6 +1008,7 @@ document.addEventListener("click", (event) => {
     products = [...defaultProducts];
     cart = cart.filter((item) => products.some((product) => product.id === item.id));
     localStorage.removeItem("mn-products");
+    localStorage.setItem("mn-products-version", CONFIG.catalogVersion);
     saveCart();
     render();
   }
@@ -894,7 +1073,7 @@ document.addEventListener("submit", (event) => {
   if (event.target.id === "adminProductForm") {
     event.preventDefault();
     const product = getProductFormValues(event.target);
-    if (!product.name || !product.price || !product.description) return;
+    if (!product.name || !product.description) return;
     const existingIndex = products.findIndex((entry) => entry.id === product.id);
     if (existingIndex >= 0) products[existingIndex] = product;
     else products.unshift(product);
